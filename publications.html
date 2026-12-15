@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications · Lu He, PhD</title>
+<meta name="description" content="Publications by Lu He, PhD, Arizona State University.">
+<link rel="icon" href="assets/icons/cactus.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/sky.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="./">
+      <svg viewBox="0 0 28 30" aria-hidden="true"><g fill="#2f6b4f"><rect x="10" y="4" width="8" height="26" rx="4"/><rect x="3" y="10" width="5" height="11" rx="2.5"/><rect x="3" y="16" width="10" height="5" rx="2.5"/><rect x="20" y="7" width="5" height="11" rx="2.5"/><rect x="15" y="13" width="10" height="5" rx="2.5"/></g><circle cx="14" cy="4" r="3" fill="#d6336c"/></svg>
+      Lu He
+    </a>
+    <nav aria-label="Main">
+      <a href="./#research">Research</a>
+      <a href="publications.html" aria-current="page">Publications</a>
+      <a href="./#teaching">Teaching</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section style="padding-top:24px">
+      <h1 style="font-size:clamp(34px,5vw,46px);margin:0 0 20px">Publications</h1>
+      <div class="pub-tools">
+        <label for="q" style="position:absolute;left:-9999px">Search publications</label>
+        <input id="q" type="search" placeholder="Search titles, authors, venues">
+        <span id="pub-count" class="pub-count"></span>
+      </div>
+      <ol class="pubs" data-bib="data/publications.bib" data-mode="all" data-search="q"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <span>Phoenix, Arizona</span>
+    <a href="./">Home</a>
+  </footer>
+</div>
+<script src="assets/pubs.js"></script>
+</body>
+</html>

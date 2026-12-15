@@ -1,0 +1,186 @@
+/* ==========================================================
+   He Lab · shared styles (lab site + personal page)
+   Colors change with the time of day: see assets/sky.js,
+   which sets <html data-sky="sunrise|day|sunset|night">.
+   ========================================================== */
+
+:root {
+  --green: #2f6b4f;        /* saguaro */
+  --bloom: #d6336c;        /* cactus flower */
+  --bg: #ffffff;
+  --ink: #1f2a24;
+  --sub: #4b5650;
+  --mute: #5f6863;
+  --line: #e6ece8;
+  --card: #eef5f0;
+  --card2: #e2efe6;
+  --green-text: var(--green);
+  --bloom-text: var(--bloom);
+  --link: #2f6b4f;
+  --link-hover: #1d4a35;
+  --orb: #fbe3c4;
+  --dune: #efe4d2;
+  --dune2: #e3d3bb;
+}
+html[data-sky="sunrise"] {
+  --bg: linear-gradient(180deg, #ffe2b8 0, #fff3e1 420px, #ffffff 1100px);
+  --orb: #ffcf6e; --bloom-text: #b8245a; --card: #fff4e4; --line: #f1e4d2;
+}
+html[data-sky="sunset"] {
+  --bg: linear-gradient(180deg, #f6a27e 0, #f8c6b2 420px, #fbe6dc 1000px, #fdf3ee 1800px);
+  --orb: #ff8a5b; --bloom-text: #9c1747; --green-text: #245640; --link: #245640;
+  --card: #fdebe3; --line: #f0d6cb; --dune: #e9cfb8; --dune2: #dcbea4;
+}
+html[data-sky="night"] {
+  --bg: #2f3337; --ink: #eef0f1; --sub: #c3c9cd; --mute: #a7afb4; --line: #454b50;
+  --card: #3b4045; --card2: #3b4045; --green-text: #9fdcbc; --bloom-text: #ff9dbb;
+  --link: #9fdcbc; --link-hover: #c6f0d8; --orb: #ecebe3; --dune: #4a4743; --dune2: #403d3a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--bg); background-color: var(--bg); color: var(--ink);
+  font: 16.5px/1.6 Figtree, system-ui, sans-serif;
+  transition: color 1.5s, background-color 1.5s;
+}
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; line-height: 1.1; }
+h2 { font-size: 30px; margin: 0; }
+h3 { margin: 0 0 6px; font-size: 19px; }
+p { margin: 0; }
+a { color: var(--link); position: relative; }
+a:hover { color: var(--link-hover); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--bloom); outline-offset: 3px; }
+img { max-width: 100%; display: block; }
+
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+.wrap.narrow { max-width: 760px; }
+
+/* ---------- Header ---------- */
+.site-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 24px 0; }
+.logo { display: flex; align-items: center; gap: 10px; font: 700 22px Fraunces, Georgia, serif; color: var(--ink); text-decoration: none; }
+.logo svg { width: 24px; height: 28px; flex: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 2px; font-size: 15px; }
+.site-header nav a { color: var(--ink); text-decoration: none; padding: 10px; }
+
+/* ---------- Hero ---------- */
+.eyebrow { font-size: 14px; font-weight: 600; color: var(--bloom-text); margin-bottom: 12px; }
+.hero { padding: 40px 0 0; }
+.hero h1 { margin: 0 0 16px; font-size: clamp(36px, 6vw, 50px); }
+.hero .lead { font-size: 17.5px; color: var(--sub); max-width: 58ch; margin-bottom: 26px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--green); color: #fff; border: 2px solid var(--green); }
+.btn:hover { color: #fff; filter: brightness(1.1); }
+.btn.outline { background: transparent; color: var(--bloom-text); border-color: var(--bloom-text); }
+.btn.white { background: #fff; color: var(--green); border-color: #fff; }
+
+.intro { display: flex; flex-wrap: wrap-reverse; gap: 36px; align-items: center; padding: 40px 0 8px; }
+.intro .text { flex: 1 1 360px; }
+.intro h1 { margin: 0 0 8px; font-size: clamp(36px, 6vw, 48px); }
+.intro .sub { color: var(--sub); font-size: 16px; margin: 12px 0 18px; }
+.links { display: flex; flex-wrap: wrap; gap: 20px; font-weight: 600; font-size: 15px; }
+
+/* Photos: put a file at the src path and it shows; until then a tinted circle shows */
+.photo { position: relative; flex: none; border-radius: 50%; overflow: hidden; background: var(--card); border: 3px solid var(--green); display: grid; place-items: center; color: var(--mute); font-size: 13px; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo.lg { width: 180px; height: 180px; }
+.photo.sm { width: 56px; height: 56px; border-width: 2px; font-size: 16px; font-weight: 700; }
+
+/* ---------- Desert drawing ---------- */
+.desert { display: block; width: 100%; height: auto; margin-top: 24px; }
+.desert .orb { fill: var(--orb); transition: fill 1.5s; }
+.desert .dune { fill: var(--dune); transition: fill 1.5s; }
+.desert .dune2 { fill: var(--dune2); transition: fill 1.5s; }
+.desert .cac { fill: var(--green); }
+.desert .cac2 { fill: #245640; opacity: .5; }
+.desert .flower { fill: var(--bloom); }
+.desert .rock { fill: #c98d5a; }
+
+/* ---------- Sections ---------- */
+section { padding: 36px 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.sec-head a { font-weight: 600; font-size: 15px; }
+.divider { display: flex; justify-content: center; align-items: flex-end; gap: 18px; padding: 6px 0; }
+.divider svg { width: 14px; height: 16px; fill: var(--green); }
+.divider svg:nth-child(2) { width: 20px; height: 22px; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--card); border-radius: 18px 18px 18px 4px; padding: 20px; transition: background 1.5s; }
+.card p { font-size: 15px; line-height: 1.5; color: var(--sub); }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.stack .card { padding: 16px 20px; }
+.stack .card span { color: var(--sub); }
+
+.projects > h3 { margin: 30px 0 10px; font-size: 20px; }
+.proj { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.proj:last-child { border-bottom: 1px solid var(--line); }
+.proj p { flex: 1 1 100%; font-size: 15px; color: var(--sub); }
+.tag { font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: #fff; }
+.tag.bloom { background: var(--bloom); }
+.tag.grow { background: var(--green); }
+.tag.seed { background: var(--card2); color: var(--green-text); }
+
+/* ---------- Publications (filled from data/publications.bib) ---------- */
+.pubs { list-style: none; margin: 0; padding: 0; counter-reset: pub; }
+.pubs li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 10px; padding: 12px 0; border-top: 1px solid var(--line); counter-increment: pub; }
+.pubs li:last-child { border-bottom: 1px solid var(--line); }
+.pubs li::before { content: counter(pub); font: 700 20px Fraunces, Georgia, serif; color: var(--bloom-text); }
+.pubs .venue { font-size: 13px; font-weight: 600; color: var(--green-text); }
+.pubs .title { font-weight: 600; color: var(--ink); }
+.pubs .authors { font-size: 14.5px; color: var(--mute); }
+.pubs .authors b { color: var(--ink); }
+.pubs .msg { display: block; color: var(--mute); }
+.pubs .msg::before { content: none; }
+.year-head { font: 700 24px Fraunces, Georgia, serif; color: var(--bloom-text); margin: 32px 0 4px; }
+.pub-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
+.pub-tools input { flex: 1 1 260px; font: inherit; font-size: 16px; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+.pub-count { font-size: 14px; color: var(--mute); }
+
+/* ---------- People ---------- */
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.person { display: flex; gap: 12px; align-items: center; }
+.person a { font-weight: 700; color: var(--ink); }
+.person .role { font-size: 14px; color: var(--mute); }
+
+.list { display: flex; flex-direction: column; gap: 10px; }
+.list span { color: var(--sub); }
+
+/* ---------- Join / contact box ---------- */
+.join { margin: 8px 0 40px; background: var(--green); color: #fff; border-radius: 24px; padding: 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+.join .kicker { font-size: 14px; font-weight: 700; color: #ffd1dc; margin-bottom: 6px; }
+.join .big { font: 700 24px Fraunces, Georgia, serif; }
+.join .small { margin-top: 4px; font-size: 15px; color: #dcebe2; }
+
+footer { border-top: 1px solid var(--line); padding: 18px 0 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--mute); }
+
+@media (max-width: 700px) {
+  .grid3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .people { grid-template-columns: 1fr; }
+}
+
+/* ---------- Hover icon: follows the sky ---------- */
+a::after {
+  content: ""; position: absolute; top: -14px; right: -14px; width: 24px; height: 24px;
+  background: url(icons/sun.svg) center / contain no-repeat;
+  opacity: 0; pointer-events: none; z-index: 5;
+  transform: scale(.3) rotate(-90deg);
+  transition: opacity .2s, transform .35s cubic-bezier(.3, 1.5, .5, 1);
+}
+a:hover::after, a:focus-visible::after { opacity: 1; transform: scale(1) rotate(0); animation: spin 6s linear .35s infinite; }
+html[data-sky="sunrise"] a::after { background-image: url(icons/sunrise.svg); transform: scale(.3) translateY(8px); }
+html[data-sky="sunset"] a::after { background-image: url(icons/sunset.svg); transform: scale(.3) translateY(-8px); }
+html[data-sky="night"] a::after { background-image: url(icons/moon.svg); transform: scale(.3); }
+html[data-sky="sunrise"] a:hover::after, html[data-sky="sunrise"] a:focus-visible::after { transform: scale(1); animation: rise 1.6s ease-in-out .35s infinite alternate; }
+html[data-sky="sunset"] a:hover::after, html[data-sky="sunset"] a:focus-visible::after { transform: scale(1); animation: sink 1.6s ease-in-out .35s infinite alternate; }
+html[data-sky="night"] a:hover::after, html[data-sky="night"] a:focus-visible::after { transform: scale(1); animation: twinkle 1.8s ease-in-out .35s infinite alternate; }
+@keyframes spin { to { transform: scale(1) rotate(360deg); } }
+@keyframes rise { to { transform: scale(1) translateY(-3px); } }
+@keyframes sink { to { transform: scale(1) translateY(3px); } }
+@keyframes twinkle { to { transform: scale(1.08) rotate(-8deg); opacity: .8; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
